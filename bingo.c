@@ -13,7 +13,7 @@
 
 // 빙고판을 1~25로 중복 없이 랜덤하게 채우기
 void init_board(int board[SIZE][SIZE]){
-    int used[25]={0};
+    int used[25]={0}; // used[숫자-1]이 1이면 이미 넣은 숫자
     int i,j;
     int num;
     for(i=0;i<SIZE;i++){
@@ -78,6 +78,7 @@ int count_bingo(int board[SIZE][SIZE]){
     int count = 0;
     int line;
 
+    // 가로줄 검사
     for(i=0;i<SIZE;i++){
         line = 0;
         for(j=0;j<SIZE;j++){
@@ -87,6 +88,7 @@ int count_bingo(int board[SIZE][SIZE]){
         if(line==SIZE)
             count++;
     }
+    // 세로줄 검사
     for(j=0;j<SIZE;j++){
         line = 0;
         for(i=0;i<SIZE;i++){
@@ -97,6 +99,7 @@ int count_bingo(int board[SIZE][SIZE]){
             count++;
     }
 
+    // 대각선 ( \ 방향): 행과 열 번호가 같음
     line = 0;
     for(i=0;i<SIZE;i++){
         if(board[i][i]==0)
@@ -104,7 +107,7 @@ int count_bingo(int board[SIZE][SIZE]){
     }
     if(line==SIZE)
         count++;
-    
+    // 대각선 ( / 방향): 행 + 열 = SIZE-1
     line = 0;
     for(i=0;i<SIZE;i++){
         if(board[i][SIZE-1-i]==0)
@@ -146,7 +149,7 @@ int check_result(int user[SIZE][SIZE], int computer[SIZE][SIZE]){
 int play_game(void){
     int user[SIZE][SIZE];
     int computer[SIZE][SIZE];
-    int called[25] = {0};
+    int called[25] = {0}; // 부른 숫자 기록 (사용자, 컴퓨터 공용)
     int num,result = 0;
 
     // 함수가 불릴 때마다 판과 called가 새로 만들어지므로 새 게임마다 자동 초기화됨
@@ -158,14 +161,15 @@ int play_game(void){
         print_board(user);
         printf("내 빙고 수: %d\n", count_bingo(user));
 
-        num = input_number(called);
+        // 사용자 차례: 부른 숫자는 양쪽 판에서 지움
+        num = input_number(called); 
         mark_number(user, num);
         mark_number(computer, num);
 
         result = check_result(user, computer);
         if(result!=0)
             break;
-
+        // 컴퓨터 차례
         num = computer_pick(called);
         mark_number(user, num);
         mark_number(computer, num);
