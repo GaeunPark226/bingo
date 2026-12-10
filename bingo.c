@@ -1,8 +1,17 @@
+/*
+ * 2026학년도 2학기 C프로그래밍 기말 프로젝트
+ * 주제: 3번 숫자 빙고 게임 (사용자 vs 컴퓨터)
+ * 작성자: 박가은 (컴퓨터소프트웨어학부, 26121582)
+ *
+ * 컴파일: gcc bingo.c -o bingo -fexec-charset=CP949
+ * 실행:   .\bingo
+ */
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#define SIZE 5
+#include <stdlib.h> // rand, srand
+#include <time.h> // time
+#define SIZE 5 // 빙고판 크기
 
+// 빙고판을 1~25로 중복 없이 랜덤하게 채우기
 void init_board(int board[SIZE][SIZE]){
     int used[25]={0};
     int i,j;
@@ -20,6 +29,7 @@ void init_board(int board[SIZE][SIZE]){
 
 }
 
+// 빙고판 출력 (지워진 칸(0)은 X로 표시)
 void print_board(int board[SIZE][SIZE]){
     int i,j;
     for(i=0;i<SIZE;i++){
@@ -33,6 +43,7 @@ void print_board(int board[SIZE][SIZE]){
     }
 }
 
+// 빙고판에서 num을 찾아 0으로 바꾸기 (숫자 지우기)
 void mark_number(int board[][SIZE], int num){
     int i,j;
     for(i=0;i<SIZE;i++){
@@ -43,6 +54,7 @@ void mark_number(int board[][SIZE], int num){
     }
 }
 
+// 사용자에게 숫자 입력받기 (범위 밖이거나 이미 부른 숫자면 다시 입력)
 int input_number(int called[]){
     int num;
     while(1){
@@ -60,6 +72,7 @@ int input_number(int called[]){
     return num;
 }
 
+// 완성된 빙고 줄 개수 세기 (가로 5 + 세로 5 + 대각선 2 = 최대 12줄)
 int count_bingo(int board[SIZE][SIZE]){
     int i,j;
     int count = 0;
@@ -102,6 +115,8 @@ int count_bingo(int board[SIZE][SIZE]){
 
     return count;
 }
+
+// 컴퓨터가 숫자 고르기 (아직 안 부른 숫자 중에서 랜덤)
 int computer_pick(int called[]){
     int num;
     num = rand() % 25 + 1;
@@ -111,6 +126,8 @@ int computer_pick(int called[]){
     called[num-1] = 1;
     return num;
 }
+
+// 승패 확인 (0: 계속, 1: 사용자 승리, 2: 컴퓨터 승리, 3: 무승부)
 int check_result(int user[SIZE][SIZE], int computer[SIZE][SIZE]){
     int user_bingo = count_bingo(user);
     int com_bingo = count_bingo(computer);
@@ -125,13 +142,14 @@ int check_result(int user[SIZE][SIZE], int computer[SIZE][SIZE]){
         return 0;
 }
 
+// 게임 한 판 진행, 결과(1 승리 / 2 패배 / 3 무승부)를 돌려줌
 int play_game(void){
     int user[SIZE][SIZE];
     int computer[SIZE][SIZE];
     int called[25] = {0};
     int num,result = 0;
 
-    
+    // 함수가 불릴 때마다 판과 called가 새로 만들어지므로 새 게임마다 자동 초기화됨
     init_board(user);
     init_board(computer);
 
@@ -176,7 +194,7 @@ int main(void){
     int result;
     int win = 0, lose = 0, draw = 0;
 
-    srand(time(NULL));
+    srand(time(NULL)); // 실행할 때마다 다른 난수가 나오도록 한 번만 설정
 
     while(1){
         printf("\n===== 빙고 게임 =====\n");
