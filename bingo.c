@@ -4,7 +4,7 @@
 #define SIZE 5
 
 void init_board(int board[SIZE][SIZE]){
-    int used[25]={};
+    int used[25]={0};
     int i,j;
     int num;
     for(i=0;i<SIZE;i++){
@@ -125,13 +125,12 @@ int check_result(int user[SIZE][SIZE], int computer[SIZE][SIZE]){
         return 0;
 }
 
-int main(void){
+int play_game(void){
     int user[SIZE][SIZE];
     int computer[SIZE][SIZE];
     int called[25] = {0};
     int num,result = 0;
 
-    srand(time(NULL));
     
     init_board(user);
     init_board(computer);
@@ -169,5 +168,40 @@ int main(void){
     else
         printf("\n무승부예요!\n");
 
+    return result;
+}
+
+int main(void){
+    int menu;
+    int result;
+    int win = 0, lose = 0, draw = 0;
+
+    srand(time(NULL));
+
+    while(1){
+        printf("\n===== 빙고 게임 =====\n");
+        printf("1. 게임 시작\n");
+        printf("2. 종료\n");
+        printf("선택 > ");
+        scanf("%d", &menu);
+
+        if(menu==1){
+            result = play_game();
+            if(result==1)
+                win++;
+            else if(result==2)
+                lose++;
+            else
+                draw++;
+            printf("\n현재 전적: %d승 %d패 %d무\n", win, lose, draw);
+        }
+        else if(menu==2){
+            printf("\n게임을 종료합니다. 최종 전적: %d승 %d패 %d무\n", win, lose, draw);
+            break;
+        }
+        else{
+            printf("1 또는 2를 입력하세요.\n");
+        }
+    }
     return 0;
 }
