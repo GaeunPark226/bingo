@@ -59,7 +59,11 @@ int input_number(int called[]){
     int num;
     while(1){
         printf("1~25 중 숫자 선택 > ");
-        scanf("%d", &num);
+        if(scanf("%d", &num)!= 1){
+            while(getchar() != '\n');
+            printf("숫자만 입력하세요.\n");
+            continue;
+        }
         if(num < 1 || num > 25)
             printf("1~25 사이로 입력하세요.\n");
         else if (called[num-1] == 1)
@@ -205,7 +209,11 @@ int main(void){
         printf("1. 게임 시작\n");
         printf("2. 종료\n");
         printf("선택 > ");
-        scanf("%d", &menu);
+        if(scanf("%d", &menu) != 1){
+            while(getchar() != '\n');
+            printf("1 또는 2를 입력하세요.\n");
+            continue;
+        }
 
         if(menu==1){
             result = play_game();
