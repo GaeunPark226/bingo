@@ -201,7 +201,7 @@ int main(void){
     srand(time(NULL)); // 실행할 때마다 다른 난수가 나오도록 한 번만 설정
 
     while(1){
-        printf("\n===== 빙고 게임 =====\n");
+        printf("\n========== 빙고 게임 ==========\n");
         printf("1. 게임 시작\n");
         printf("2. 종료\n");
         printf("선택 > ");
