@@ -4,7 +4,7 @@
  * 작성자: 박가은 (컴퓨터소프트웨어학부, 26121582)
  *
  * 컴파일: gcc bingo.c -o bingo -fexec-charset=CP949
- * 실행:   .\bingo
+ * 실행: .\bingo
  */
 #include <stdio.h>
 #include <stdlib.h> // rand, srand
